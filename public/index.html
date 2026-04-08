@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IU Campus Feed</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <section id="entryScreen" class="entry-screen">
+        <div class="entry-card">
+          <div class="entry-grid">
+            <div class="entry-copy-block">
+              <div class="brand-block">
+                <div class="brand-mark">IU</div>
+                <div>
+                  <p class="brand-kicker">IU Campus Feed</p>
+                  <h1>What's happening in campus?</h1>
+                </div>
+              </div>
+              <p class="entry-copy">
+                A social-style campus app where students discover organizations, follow event posts,
+                and get updates in one clean place.
+              </p>
+              <div class="entry-actions">
+                <button id="entryCreateAccount" type="button">Create account</button>
+                <button id="entryLogin" class="ghost-button" type="button">Log in</button>
+                <button id="entryOpenFeed" class="text-button" type="button">Browse feed first</button>
+              </div>
+            </div>
+
+            <div class="entry-preview">
+              <div class="phone-frame">
+                <div class="phone-topbar">
+                  <span class="phone-dot"></span>
+                  <span class="phone-dot"></span>
+                  <span class="phone-dot"></span>
+                </div>
+                <div class="phone-story-row">
+                  <div class="phone-story"></div>
+                  <div class="phone-story"></div>
+                  <div class="phone-story"></div>
+                </div>
+                <div class="phone-post">
+                  <div class="phone-post-head">
+                    <div class="phone-avatar"></div>
+                    <div>
+                      <strong>StudentLife</strong>
+                      <p>Campus celebration update</p>
+                    </div>
+                  </div>
+                  <div class="phone-image"></div>
+                  <div class="phone-lines">
+                    <span></span>
+                    <span></span>
+                    <span class="short"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="authPanel" class="entry-screen hidden">
+        <div class="entry-card auth-entry-card">
+          <div class="entry-topbar">
+            <button id="backToEntryFromAuth" class="ghost-button" type="button">Back</button>
+          </div>
+          <div class="auth-split">
+            <section class="card auth-card">
+              <div class="card-heading">
+                <h3>Create account</h3>
+                <p>Sign up with simple user details.</p>
+              </div>
+              <form id="registerForm" class="stack-form">
+                <input name="firstName" type="text" placeholder="First name" required />
+                <input name="lastName" type="text" placeholder="Last name" required />
+                <input name="email" type="email" placeholder="IU email" required />
+                <input name="password" type="password" placeholder="Password" required />
+                <select name="role">
+                  <option value="student">Student</option>
+                  <option value="org_admin">Organization Admin</option>
+                  <option value="admin">Platform Admin</option>
+                </select>
+                <button type="submit">Create account</button>
+              </form>
+            </section>
+
+            <section class="card auth-card">
+              <div class="card-heading">
+                <h3>Log in</h3>
+                <p>Access your account and continue.</p>
+              </div>
+              <form id="loginForm" class="stack-form">
+                <input name="email" type="email" placeholder="IU email" required />
+                <input name="password" type="password" placeholder="Password" required />
+                <button type="submit">Log in</button>
+              </form>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section id="appView" class="hidden">
+        <header class="topbar">
+          <div class="brand-block">
+            <div class="brand-mark">IU</div>
+            <div>
+              <p class="brand-kicker">IU Campus Feed</p>
+              <h1>See what everyone is talking about on campus.</h1>
+            </div>
+          </div>
+          <div class="topbar-controls">
+            <label class="search-wrap">
+              <input id="searchInput" type="search" placeholder="Search events or organizations" />
+            </label>
+            <button id="refreshAllButton" class="ghost-button" type="button">Refresh</button>
+          </div>
+        </header>
+
+        <main class="layout">
+        <aside class="sidebar left">
+          <section class="card profile-card">
+            <div class="profile-head">
+              <div class="avatar-ring">
+                <div id="profileAvatar" class="avatar-core">AS</div>
+              </div>
+              <div>
+                <p class="muted-label">Current account</p>
+                <h2 id="sessionName">Guest</h2>
+                <p id="sessionRole" class="muted-copy">Log in to post and subscribe</p>
+              </div>
+            </div>
+            <div class="profile-actions">
+              <button id="logoutButton" class="ghost-button" type="button">Log out</button>
+            </div>
+          </section>
+
+          <section class="card composer-card" id="orgComposerCard">
+            <div class="card-heading">
+              <h3>Create organization</h3>
+              <p>Only organization admins can publish campus profiles.</p>
+            </div>
+            <form id="organizationForm" class="stack-form">
+              <input name="name" type="text" placeholder="Organization name" required />
+              <textarea name="description" rows="3" placeholder="What is your organization about?" required></textarea>
+              <button type="submit">Publish organization</button>
+            </form>
+          </section>
+
+          <section class="card composer-card" id="eventComposerCard">
+            <div class="card-heading">
+              <h3>Create event post</h3>
+              <p>Make it look like a social post in the main feed.</p>
+            </div>
+            <form id="eventForm" class="stack-form">
+              <select id="eventOrganizationSelect" name="organizationId" required>
+                <option value="">Select organization</option>
+              </select>
+              <input name="title" type="text" placeholder="Event title" required />
+              <input name="date" type="datetime-local" required />
+              <input name="location" type="text" placeholder="Location" required />
+              <input name="imageUrl" type="url" placeholder="Optional image URL" />
+              <textarea name="description" rows="4" placeholder="Write your event caption" required></textarea>
+              <button type="submit">Share event</button>
+            </form>
+          </section>
+        </aside>
+
+        <section class="feed-column">
+          <section class="stories-strip">
+            <div class="stories-header">
+              <h2>Organizations</h2>
+              <p>Discover clubs and follow what matters on campus.</p>
+            </div>
+            <div id="organizationStories" class="stories-row"></div>
+          </section>
+
+          <section class="feed-panel">
+            <div class="feed-header">
+              <div>
+                <h2>Campus Feed</h2>
+                <p>All event posts from student organizations.</p>
+              </div>
+            </div>
+            <div id="feedList" class="feed-list"></div>
+          </section>
+        </section>
+
+        <aside class="sidebar right">
+          <section class="card side-card">
+            <div class="card-heading inline-heading">
+              <div>
+                <h3>Your subscriptions</h3>
+                <p>Organizations you follow.</p>
+              </div>
+              <button id="refreshSubscriptionsButton" class="ghost-button" type="button">Refresh</button>
+            </div>
+            <div id="subscriptionList" class="compact-list"></div>
+          </section>
+
+          <section class="card side-card">
+            <div class="card-heading inline-heading">
+              <div>
+                <h3>Notifications</h3>
+                <p>Updates from subscribed organizations.</p>
+              </div>
+              <button id="refreshNotificationsButton" class="ghost-button" type="button">Refresh</button>
+            </div>
+            <div id="notificationList" class="compact-list"></div>
+          </section>
+
+          <section id="moderationCard" class="card side-card hidden">
+            <div class="card-heading inline-heading">
+              <div>
+                <h3>Admin moderation</h3>
+                <p>Remove inappropriate content.</p>
+              </div>
+              <button id="refreshModerationButton" class="ghost-button" type="button">Refresh</button>
+            </div>
+            <div id="moderationList" class="compact-list"></div>
+          </section>
+
+          <section class="card console-card">
+            <div class="card-heading inline-heading">
+              <div>
+                <h3>Live API log</h3>
+                <p>Every click shows the backend response.</p>
+              </div>
+              <button id="clearConsoleButton" class="ghost-button" type="button">Clear</button>
+            </div>
+            <pre id="consoleOutput">App ready.</pre>
+          </section>
+        </aside>
+        </main>
+      </section>
+    </div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
