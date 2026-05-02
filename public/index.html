@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>IU Campus Feed</title>
+    <title>Campus Connect Hub</title>
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
@@ -13,10 +13,10 @@
           <div class="entry-grid">
             <div class="entry-copy-block">
               <div class="brand-block">
-                <div class="brand-mark">IU</div>
+                <div class="brand-mark"><img src="/IU_Logo.png" alt="IU logo" /></div>
                 <div>
-                  <p class="brand-kicker">IU Campus Feed</p>
-                  <h1>What's happening in campus?</h1>
+                  <p class="brand-kicker">Campus Connect Hub</p>
+                  <h1>What's Happening On Campus?</h1>
                 </div>
               </div>
               <p class="entry-copy">
@@ -26,7 +26,6 @@
               <div class="entry-actions">
                 <button id="entryCreateAccount" type="button">Create account</button>
                 <button id="entryLogin" class="ghost-button" type="button">Log in</button>
-                <button id="entryOpenFeed" class="text-button" type="button">Browse feed first</button>
               </div>
             </div>
 
@@ -46,8 +45,8 @@
                   <div class="phone-post-head">
                     <div class="phone-avatar"></div>
                     <div>
-                      <strong>StudentLife</strong>
-                      <p>Campus celebration update</p>
+                      <strong>Indiana University</strong>
+                      <p>Today's Events in Indianapolis</p>
                     </div>
                   </div>
                   <div class="phone-image"></div>
@@ -63,66 +62,176 @@
         </div>
       </section>
 
-      <section id="authPanel" class="entry-screen hidden">
+      <section id="registerPanel" class="entry-screen hidden">
         <div class="entry-card auth-entry-card">
           <div class="entry-topbar">
-            <button id="backToEntryFromAuth" class="ghost-button" type="button">Back</button>
+            <button id="backToEntryFromRegister" class="ghost-button" type="button">Back</button>
           </div>
-          <div class="auth-split">
-            <section class="card auth-card">
-              <div class="card-heading">
-                <h3>Create account</h3>
-                <p>Sign up with simple user details.</p>
-              </div>
-              <form id="registerForm" class="stack-form">
-                <input name="firstName" type="text" placeholder="First name" required />
-                <input name="lastName" type="text" placeholder="Last name" required />
-                <input name="email" type="email" placeholder="IU email" required />
-                <input name="password" type="password" placeholder="Password" required />
-                <select name="role">
-                  <option value="student">Student</option>
-                  <option value="org_admin">Organization Admin</option>
-                  <option value="admin">Platform Admin</option>
-                </select>
-                <button type="submit">Create account</button>
-              </form>
-            </section>
+          <section class="card auth-card auth-card-solo">
+            <div class="card-heading">
+              <h3>Create account</h3>
+              <p>Sign up with simple user details.</p>
+            </div>
+            <form id="registerForm" class="stack-form">
+              <input name="firstName" type="text" placeholder="First name" required />
+              <input name="lastName" type="text" placeholder="Last name" required />
+              <input name="email" type="email" placeholder="IU email" required />
+              <input id="registerPasswordInput" name="password" type="password" placeholder="Password" required />
+              <input id="registerConfirmPasswordInput" name="confirmPassword" type="password" placeholder="Confirm password" required />
+              <label class="checkbox-row">
+                <input id="registerShowPassword" type="checkbox" />
+                <span>Show passwords</span>
+              </label>
+              <button type="submit">Create account</button>
+              <div id="registerError" class="form-error hidden"></div>
+            </form>
+            <p class="auth-switch">Already have an account? <button id="switchToLogin" class="text-button" type="button">Log in</button></p>
+          </section>
+        </div>
+      </section>
 
-            <section class="card auth-card">
-              <div class="card-heading">
-                <h3>Log in</h3>
-                <p>Access your account and continue.</p>
-              </div>
-              <form id="loginForm" class="stack-form">
-                <input name="email" type="email" placeholder="IU email" required />
-                <input name="password" type="password" placeholder="Password" required />
-                <button type="submit">Log in</button>
-              </form>
-            </section>
+      <section id="loginPanel" class="entry-screen hidden">
+        <div class="entry-card auth-entry-card">
+          <div class="entry-topbar">
+            <button id="backToEntryFromLogin" class="ghost-button" type="button">Back</button>
           </div>
+          <section class="card auth-card auth-card-solo">
+            <div class="card-heading">
+              <h3>Log in</h3>
+              <p>Access your account and continue.</p>
+            </div>
+            <form id="loginForm" class="stack-form">
+              <input name="email" type="email" placeholder="IU email" required />
+              <input id="loginPasswordInput" name="password" type="password" placeholder="Password" required />
+              <label class="checkbox-row">
+                <input id="loginShowPassword" type="checkbox" />
+                <span>Show password</span>
+              </label>
+              <button type="submit">Log in</button>
+              <div id="loginError" class="form-error hidden"></div>
+            </form>
+            <p class="auth-switch">Don't have an account? <button id="switchToRegister" class="text-button" type="button">Create one</button></p>
+            <p class="auth-switch"><button id="toResetPassword" class="text-button" type="button">Forgot password?</button></p>
+          </section>
+        </div>
+      </section>
+
+      <section id="resetPanel" class="entry-screen hidden">
+        <div class="entry-card auth-entry-card">
+          <div class="entry-topbar">
+            <button id="backToLoginFromReset" class="ghost-button" type="button">Back to log in</button>
+          </div>
+          <section class="card auth-card auth-card-solo">
+            <div class="card-heading">
+              <h3>Reset password</h3>
+              <p>Enter your IU email and we'll send you a one-time code.</p>
+            </div>
+            <form id="forgotPasswordForm" class="stack-form">
+              <input name="email" type="email" placeholder="IU email" required />
+              <button type="submit">Send code</button>
+            </form>
+            <div id="verifyOtpSection" class="hidden">
+              <div class="card-heading subtle-top-gap">
+                <h3>Enter code</h3>
+                <p>Check your email for the 6-digit code.</p>
+              </div>
+              <form id="verifyOtpForm" class="stack-form">
+                <input name="email" type="email" placeholder="IU email" required />
+                <input name="otp" type="text" placeholder="6-digit code" required />
+                <input name="newPassword" type="password" placeholder="New password" required />
+                <button type="submit">Reset password</button>
+              </form>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="accountPanel" class="entry-screen hidden">
+        <div class="entry-card auth-entry-card">
+          <div class="entry-topbar">
+            <button id="backToAppFromAccount" class="ghost-button" type="button">Back</button>
+          </div>
+          <section class="card auth-card auth-card-solo">
+            <div class="account-header">
+              <div class="avatar-ring">
+                <div id="accountAvatarPreview" class="avatar-core account-avatar-large">?</div>
+              </div>
+              <div class="card-heading">
+                <h3>Account settings</h3>
+                <p>Update your profile information.</p>
+              </div>
+            </div>
+            <form id="accountInfoForm" class="stack-form">
+              <label class="avatar-upload-label">
+                <input id="avatarFileInput" type="file" accept="image/*" class="hidden-file-input" />
+                <span>Upload photo</span>
+              </label>
+              <label class="avatar-upload-label">
+                <input id="bannerFileInput" type="file" accept="image/*" class="hidden-file-input" />
+                <span>Upload banner</span>
+              </label>
+              <input name="firstName" type="text" placeholder="First name" required />
+              <input name="lastName" type="text" placeholder="Last name" required />
+              <input name="email" type="email" placeholder="IU email" required />
+              <textarea name="bio" rows="3" placeholder="Write a short bio"></textarea>
+              <button type="submit">Save changes</button>
+              <div id="accountInfoError" class="form-error hidden"></div>
+            </form>
+            <div class="card-heading subtle-top-gap">
+              <h3>Change password</h3>
+              <p>Requires your current password to confirm.</p>
+            </div>
+            <form id="changePasswordForm" class="stack-form">
+              <input name="currentPassword" type="password" placeholder="Current password" required />
+              <input name="newPassword" type="password" placeholder="New password" required />
+              <button type="submit">Update password</button>
+              <div id="changePasswordError" class="form-error hidden"></div>
+            </form>
+          </section>
         </div>
       </section>
 
       <section id="appView" class="hidden">
         <header class="topbar">
           <div class="brand-block">
-            <div class="brand-mark">IU</div>
+            <div class="brand-mark"><img src="/IU_Logo.png" alt="IU logo" /></div>
             <div>
-              <p class="brand-kicker">IU Campus Feed</p>
-              <h1>See what everyone is talking about on campus.</h1>
+              <h1 class="app-title">Campus Connect Hub</h1>
             </div>
           </div>
           <div class="topbar-controls">
-            <label class="search-wrap">
-              <input id="searchInput" type="search" placeholder="Search events or organizations" />
-            </label>
-            <button id="refreshAllButton" class="ghost-button" type="button">Refresh</button>
+            <form id="searchForm" class="search-form">
+              <label class="search-wrap">
+                <input id="searchInput" type="search" placeholder="Search organizations or people" />
+              </label>
+              <button id="searchSubmitButton" class="ghost-button" type="submit">Search</button>
+            </form>
+            <div class="settings-menu-wrap">
+              <button
+                id="settingsMenuButton"
+                class="ghost-button icon-button"
+                type="button"
+                aria-haspopup="true"
+                aria-expanded="false"
+                aria-label="Open settings"
+              >
+                <svg class="icon-gear" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M19.14 12.94a7.34 7.34 0 0 0 .05-.94 7.34 7.34 0 0 0-.05-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.24 7.24 0 0 0-1.63-.94l-.36-2.54A.5.5 0 0 0 13.9 2h-3.8a.5.5 0 0 0-.49.42l-.36 2.54c-.58.22-1.13.53-1.63.94l-2.39-.96a.5.5 0 0 0-.6.22L2.71 8.48a.5.5 0 0 0 .12.64l2.03 1.58a7.34 7.34 0 0 0-.05.94c0 .32.02.63.05.94L2.83 14.2a.5.5 0 0 0-.12.64l1.92 3.32a.5.5 0 0 0 .6.22l2.39-.96c.5.41 1.05.72 1.63.94l.36 2.54a.5.5 0 0 0 .49.42h3.8a.5.5 0 0 0 .49-.42l.36-2.54c.58-.22 1.13-.53 1.63-.94l2.39.96a.5.5 0 0 0 .6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58ZM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7Z"/>
+                </svg>
+                <span class="sr-only">Settings</span>
+              </button>
+              <div id="settingsMenu" class="settings-menu hidden" role="menu" aria-label="Settings menu">
+                <button id="settingsManageAccountButton" class="settings-menu-item" type="button" role="menuitem">Manage Account</button>
+                <button id="settingsLogoutButton" class="settings-menu-item" type="button" role="menuitem">Log Out</button>
+              </div>
+            </div>
           </div>
         </header>
 
         <main class="layout">
         <aside class="sidebar left">
           <section class="card profile-card">
+            <div class="profile-cover" id="sessionCover"></div>
             <div class="profile-head">
               <div class="avatar-ring">
                 <div id="profileAvatar" class="avatar-core">AS</div>
@@ -134,55 +243,21 @@
               </div>
             </div>
             <div class="profile-actions">
-              <button id="logoutButton" class="ghost-button" type="button">Log out</button>
+              <button id="openOwnProfileButton" class="ghost-button" type="button">Open profile</button>
             </div>
-          </section>
-
-          <section class="card composer-card" id="orgComposerCard">
-            <div class="card-heading">
-              <h3>Create organization</h3>
-              <p>Only organization admins can publish campus profiles.</p>
-            </div>
-            <form id="organizationForm" class="stack-form">
-              <input name="name" type="text" placeholder="Organization name" required />
-              <textarea name="description" rows="3" placeholder="What is your organization about?" required></textarea>
-              <button type="submit">Publish organization</button>
-            </form>
-          </section>
-
-          <section class="card composer-card" id="eventComposerCard">
-            <div class="card-heading">
-              <h3>Create event post</h3>
-              <p>Make it look like a social post in the main feed.</p>
-            </div>
-            <form id="eventForm" class="stack-form">
-              <select id="eventOrganizationSelect" name="organizationId" required>
-                <option value="">Select organization</option>
-              </select>
-              <input name="title" type="text" placeholder="Event title" required />
-              <input name="date" type="datetime-local" required />
-              <input name="location" type="text" placeholder="Location" required />
-              <input name="imageUrl" type="url" placeholder="Optional image URL" />
-              <textarea name="description" rows="4" placeholder="Write your event caption" required></textarea>
-              <button type="submit">Share event</button>
-            </form>
           </section>
         </aside>
 
         <section class="feed-column">
-          <section class="stories-strip">
-            <div class="stories-header">
-              <h2>Organizations</h2>
-              <p>Discover clubs and follow what matters on campus.</p>
-            </div>
-            <div id="organizationStories" class="stories-row"></div>
-          </section>
-
           <section class="feed-panel">
-            <div class="feed-header">
+            <div class="feed-header inline-heading">
               <div>
                 <h2>Campus Feed</h2>
-                <p>All event posts from student organizations.</p>
+                <p>Recent posts from users and organizations.</p>
+              </div>
+              <div class="feed-toggle-group">
+                <button id="showAllPostsButton" class="ghost-button" type="button">All campus posts</button>
+                <button id="showFollowedPostsButton" class="ghost-button" type="button">Followed only</button>
               </div>
             </div>
             <div id="feedList" class="feed-list"></div>
@@ -193,10 +268,9 @@
           <section class="card side-card">
             <div class="card-heading inline-heading">
               <div>
-                <h3>Your subscriptions</h3>
-                <p>Organizations you follow.</p>
+                <h3>Following</h3>
+                <p>Accounts and organizations you follow.</p>
               </div>
-              <button id="refreshSubscriptionsButton" class="ghost-button" type="button">Refresh</button>
             </div>
             <div id="subscriptionList" class="compact-list"></div>
           </section>
@@ -205,39 +279,193 @@
             <div class="card-heading inline-heading">
               <div>
                 <h3>Notifications</h3>
-                <p>Updates from subscribed organizations.</p>
+                <p>Updates from followed pages.</p>
               </div>
-              <button id="refreshNotificationsButton" class="ghost-button" type="button">Refresh</button>
             </div>
             <div id="notificationList" class="compact-list"></div>
           </section>
 
-          <section id="moderationCard" class="card side-card hidden">
-            <div class="card-heading inline-heading">
-              <div>
-                <h3>Admin moderation</h3>
-                <p>Remove inappropriate content.</p>
-              </div>
-              <button id="refreshModerationButton" class="ghost-button" type="button">Refresh</button>
+        </aside>
+        </main>
+      </section>
+
+      <section id="searchView" class="hidden">
+        <header class="topbar">
+          <div class="brand-block">
+            <div class="brand-mark"><img src="/IU_Logo.png" alt="IU logo" /></div>
+            <div>
+              <p class="brand-kicker">Search Results</p>
+              <h1 id="searchResultsHeading">Results</h1>
             </div>
-            <div id="moderationList" class="compact-list"></div>
+          </div>
+          <div class="topbar-controls">
+            <button id="backToHomeFromSearchButton" class="ghost-button" type="button">Back to Home</button>
+          </div>
+        </header>
+
+        <main class="search-results-layout">
+          <section class="feed-panel search-results-panel">
+            <div class="feed-header">
+              <div>
+                <h2>Search Matches</h2>
+                <p id="searchResultsMeta">Results for your search.</p>
+              </div>
+            </div>
+
+            <div class="search-results-grid">
+              <section class="card side-card">
+                <div class="card-heading">
+                  <h3>People</h3>
+                </div>
+                <div id="searchUsersList" class="compact-list"></div>
+              </section>
+
+              <section class="card side-card">
+                <div class="card-heading">
+                  <h3>Organizations</h3>
+                </div>
+                <div id="searchOrganizationsList" class="compact-list"></div>
+              </section>
+            </div>
+          </section>
+        </main>
+      </section>
+
+      <section id="profileView" class="hidden">
+        <header class="topbar">
+          <div class="brand-block">
+            <div class="brand-mark"><img src="/IU_Logo.png" alt="IU logo" /></div>
+            <div>
+              <p class="brand-kicker">Profile Page</p>
+              <h1 id="profilePageTitle">Profile</h1>
+            </div>
+          </div>
+          <div class="topbar-controls">
+            <button id="backToHomeButton" class="ghost-button" type="button">Back to Home</button>
+          </div>
+        </header>
+
+        <main class="layout">
+          <aside class="sidebar left">
+            <section class="card profile-page-card">
+              <div id="profilePageBanner" class="profile-cover"></div>
+              <div class="profile-head">
+                <div class="avatar-ring">
+                  <div id="profilePageAvatar" class="avatar-core">IU</div>
+                </div>
+                <div>
+                  <h2 id="profilePageName">Profile</h2>
+                  <p id="profilePageMeta" class="muted-copy"></p>
+                </div>
+              </div>
+              <div class="profile-actions">
+                <button id="followProfileButton" class="ghost-button hidden" type="button">Follow</button>
+                <button id="manageProfileFromProfileButton" class="ghost-button hidden" type="button">Manage profile</button>
+                <button id="openCreateOrganizationPanelButton" class="ghost-button hidden" type="button">Create organization</button>
+                <button id="openCreatePostPanelButton" class="ghost-button hidden" type="button">Create post</button>
+                <button id="openManageOrgPanelButton" class="ghost-button hidden" type="button">Manage organization</button>
+              </div>
+            </section>
+
+            <section id="profileOrgComposerCard" class="card composer-card hidden">
+              <div class="card-heading inline-heading">
+                <div>
+                  <h3>Create Organization</h3>
+                  <p>Create an organization profile page from your account.</p>
+                </div>
+                <button id="closeCreateOrganizationPanelButton" class="text-button" type="button">Close</button>
+              </div>
+              <form id="organizationForm" class="stack-form">
+                <input name="name" type="text" placeholder="Organization name" required />
+                <textarea name="description" rows="3" placeholder="Organization bio" required></textarea>
+                <button type="submit">Create organization</button>
+              </form>
+            </section>
+
+            <section id="profilePostComposerCard" class="card composer-card hidden">
+              <div class="card-heading inline-heading">
+                <div>
+                  <h3>Create Post</h3>
+                  <p>Post to your own page or an organization you manage.</p>
+                </div>
+                <button id="closeCreatePostPanelButton" class="text-button" type="button">Close</button>
+              </div>
+              <form id="eventForm" class="stack-form">
+                <select id="eventOrganizationSelect" name="organizationId">
+                  <option value="">Post on your personal page</option>
+                </select>
+                <input name="title" type="text" placeholder="Post title" required />
+                <label class="avatar-upload-label">
+                  <input id="postImageFileInput" name="postImage" type="file" accept="image/*" class="hidden-file-input" />
+                  <span>Upload post image</span>
+                </label>
+                <textarea name="description" rows="4" placeholder="Write your caption" required></textarea>
+                <button type="submit">Share post</button>
+              </form>
+            </section>
+
+            <section id="profileManageOrgCard" class="card composer-card hidden">
+              <div class="card-heading inline-heading">
+                <div>
+                  <h3>Manage Organization</h3>
+                  <p>Edit this organization's details.</p>
+                </div>
+                <button id="closeManageOrgPanelButton" class="text-button" type="button">Close</button>
+              </div>
+              <form id="manageOrgForm" class="stack-form">
+                <input id="manageOrgNameInput" name="name" type="text" placeholder="Organization name" required />
+                <textarea id="manageOrgDescriptionInput" name="description" rows="3" placeholder="Description" required></textarea>
+                <label class="avatar-upload-label">
+                  <input id="manageOrgAvatarFileInput" type="file" accept="image/*" class="hidden-file-input" />
+                  <span>Upload profile picture</span>
+                </label>
+                <label class="avatar-upload-label">
+                  <input id="manageOrgBannerFileInput" type="file" accept="image/*" class="hidden-file-input" />
+                  <span>Upload banner</span>
+                </label>
+                <button type="submit">Save changes</button>
+              </form>
+              <div class="card-heading subtle-top-gap">
+                <h3>Add admin</h3>
+                <p>Grant another user admin access by their IU email.</p>
+              </div>
+              <form id="addOrgAdminForm" class="stack-form">
+                <input id="addOrgAdminEmailInput" name="email" type="email" placeholder="User's IU email" required />
+                <button type="submit">Add admin</button>
+              </form>
+              <div class="card-heading subtle-top-gap">
+                <h3>Danger zone</h3>
+              </div>
+              <button id="deleteOrganizationButton" class="danger-button" type="button">Delete organization</button>
+            </section>
+          </aside>
+
+          <section class="feed-column">
+            <section class="feed-panel">
+              <div class="feed-header">
+                <div>
+                  <h2 id="profileFeedHeading">Posts</h2>
+                  <p id="profileFeedSubheading">All posts from this page.</p>
+                </div>
+              </div>
+              <div id="profileFeedList" class="feed-list"></div>
+            </section>
           </section>
 
-          <section class="card console-card">
-            <div class="card-heading inline-heading">
-              <div>
-                <h3>Live API log</h3>
-                <p>Every click shows the backend response.</p>
+          <aside class="sidebar right">
+            <section class="card side-card">
+              <div class="card-heading">
+                <h3 id="profileSidebarTitle">Profile details</h3>
+                <p id="profileSidebarText">Page information.</p>
               </div>
-              <button id="clearConsoleButton" class="ghost-button" type="button">Clear</button>
-            </div>
-            <pre id="consoleOutput">App ready.</pre>
-          </section>
-        </aside>
+              <div id="profileSidebarList" class="compact-list"></div>
+            </section>
+          </aside>
         </main>
       </section>
     </div>
 
-    <script src="/app.js" type="module"></script>
+    <div id="toastContainer" class="toast-container"></div>
+    <script src="/app.js?v=20260423-1" type="module"></script>
   </body>
 </html>

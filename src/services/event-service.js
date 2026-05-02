@@ -8,7 +8,6 @@ import {
 import { createNotificationsForOrganizationFollowers } from "./notification-service.js";
 import {
   ValidationError,
-  requireDate,
   requirePositiveInteger,
   requireString,
 } from "../utils/validation.js";
@@ -21,21 +20,38 @@ export const createEvent = async (
     throw new ValidationError("Authentication required.");
   }
 
-  const resolvedOrganizationId = requirePositiveInteger(organizationId, "organizationId");
-  const organization = await getOrganizationRecordById(resolvedOrganizationId);
+  let resolvedOrganizationId = null;
+  let organization = null;
 
-  if (!organization) {
-    throw new ValidationError("organizationId does not match an existing organization.");
+  if (organizationId !== undefined && organizationId !== null && organizationId !== "") {
+    resolvedOrganizationId = requirePositiveInteger(organizationId, "organizationId");
+    organization = await getOrganizationRecordById(resolvedOrganizationId);
+
+    if (!organization) {
+      throw new ValidationError("organizationId does not match an existing organization.");
+    }
+
+    const orgAdminIds = Array.isArray(organization.adminUserIds)
+      ? organization.adminUserIds
+      : [organization.ownerUserId];
+    if (!orgAdminIds.includes(currentUser.id)) {
+      throw new ValidationError("Only organization admins can post for this organization.");
+    }
   }
 
-  if (organization.ownerUserId !== currentUser.id) {
-    throw new ValidationError("Only the organization owner can create events.");
+  if (typeof imageUrl === "string" && imageUrl && !imageUrl.startsWith("data:image/")) {
+    throw new ValidationError("Post image must be uploaded as an image file.");
+  }
+
+  const resolvedDate = date ? new Date(date) : null;
+  if (resolvedDate && Number.isNaN(resolvedDate.getTime())) {
+    throw new ValidationError("date must be a valid date.");
   }
 
   const event = await createEventRecord({
     title: requireString(title, "title", { min: 3, max: 120 }),
-    date: requireDate(date, "date"),
-    location: requireString(location, "location", { min: 2, max: 120 }),
+    date: resolvedDate ? resolvedDate.toISOString() : null,
+    location: location ? requireString(location, "location", { min: 2, max: 120 }) : "",
     description: requireString(description, "description", { min: 10, max: 500 }),
     imageUrl: typeof imageUrl === "string" ? imageUrl.trim() : "",
     organizationId: resolvedOrganizationId,
@@ -50,7 +66,7 @@ export const listEvents = async (query = {}, currentUser = null) => {
   const searchTerm = query.q?.trim().toLowerCase() ?? "";
   const organizationId =
     query.organizationId === undefined ? null : Number.parseInt(query.organizationId, 10);
-  const includeRemoved = currentUser?.role === "admin" && query.includeRemoved === "true";
+  const includeRemoved = query.includeRemoved === "true";
 
   return listEventRecords({ searchTerm, organizationId, includeRemoved });
 };
@@ -60,26 +76,42 @@ export const getEventById = async (eventId) => {
   return getEventRecordById(resolvedEventId);
 };
 
-export const removeEvent = async (eventId, { reason }, currentUser) => {
+export const removeEvent = async (eventId, { reason } = {}, currentUser) => {
   if (!currentUser) {
     throw new ValidationError("Authentication required.");
   }
 
-  if (currentUser.role !== "admin") {
-    throw new ValidationError("Only admins can remove inappropriate content.");
+  const resolvedEventId = requirePositiveInteger(eventId, "eventId");
+  const existingEvent = await getEventRecordById(resolvedEventId, true);
+
+  if (!existingEvent) {
+    throw new ValidationError("eventId does not match an existing event.");
   }
 
-  const resolvedEventId = requirePositiveInteger(eventId, "eventId");
-  const removalReason = requireString(reason, "reason", { min: 5, max: 200 });
+  const isCreator = existingEvent.createdByUserId === currentUser.id;
+  let isOrgAdmin = false;
+
+  if (existingEvent.organizationId) {
+    const organization = await getOrganizationRecordById(existingEvent.organizationId);
+    const orgAdminIds = Array.isArray(organization?.adminUserIds)
+      ? organization.adminUserIds
+      : [organization?.ownerUserId].filter(Boolean);
+    isOrgAdmin = orgAdminIds.includes(currentUser.id);
+  }
+
+  if (!isCreator && !isOrgAdmin) {
+    throw new ValidationError("Only the post creator or organization admins can remove this post.");
+  }
+
+  const removalReason = typeof reason === "string" && reason.trim()
+    ? reason.trim().slice(0, 200)
+    : "Removed by owner/admin";
+
   const event = await removeEventRecord(resolvedEventId, {
     removedAt: new Date().toISOString(),
     removedReason: removalReason,
     removedByUserId: currentUser.id,
   });
-
-  if (!event) {
-    throw new ValidationError("eventId does not match an existing event.");
-  }
 
   return event;
 };

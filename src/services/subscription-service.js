@@ -1,32 +1,57 @@
 import {
   createSubscriptionRecord,
+  findUserById,
   getOrganizationRecordById,
   listSubscriptionsForUser,
   subscriptionExists,
 } from "../data/repository.js";
 import { ValidationError, requirePositiveInteger } from "../utils/validation.js";
 
-export const subscribeToOrganization = async ({ organizationId }, currentUser) => {
+export const subscribeToOrganization = async ({ organizationId, targetType, targetId }, currentUser) => {
   if (!currentUser) {
     throw new ValidationError("Authentication required.");
   }
 
-  const resolvedOrganizationId = requirePositiveInteger(organizationId, "organizationId");
-  const organization = await getOrganizationRecordById(resolvedOrganizationId);
+  const resolvedTargetType = targetType ?? "organization";
+  const resolvedTargetId = requirePositiveInteger(
+    targetId ?? organizationId,
+    targetType ? "targetId" : "organizationId",
+  );
 
-  if (!organization) {
-    throw new ValidationError("organizationId does not match an existing organization.");
+  if (!["organization", "user"].includes(resolvedTargetType)) {
+    throw new ValidationError("targetType must be organization or user.");
   }
 
-  const alreadySubscribed = await subscriptionExists(currentUser.id, resolvedOrganizationId);
+  if (resolvedTargetType === "organization") {
+    const organization = await getOrganizationRecordById(resolvedTargetId);
+    if (!organization) {
+      throw new ValidationError("organizationId does not match an existing organization.");
+    }
+  } else {
+    const user = await findUserById(resolvedTargetId);
+    if (!user) {
+      throw new ValidationError("target user was not found.");
+    }
+    if (user.id === currentUser.id) {
+      throw new ValidationError("You cannot follow your own account.");
+    }
+  }
+
+  const alreadySubscribed = await subscriptionExists(
+    currentUser.id,
+    resolvedTargetType,
+    resolvedTargetId,
+  );
 
   if (alreadySubscribed) {
-    throw new ValidationError("User is already subscribed to this organization.");
+    throw new ValidationError("You are already following this account.");
   }
 
   return createSubscriptionRecord({
     userId: currentUser.id,
-    organizationId: resolvedOrganizationId,
+    targetType: resolvedTargetType,
+    targetId: resolvedTargetId,
+    organizationId: resolvedTargetType === "organization" ? resolvedTargetId : null,
   });
 };
 

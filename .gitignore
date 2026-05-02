@@ -1,0 +1,9 @@
+node_modules/
+.env
+data/store.json
+data/uploads/
+.new_pid
+.server_pid
+.stopped_pids
+server.log
+restart.log

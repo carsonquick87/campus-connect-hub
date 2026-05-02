@@ -15,20 +15,11 @@ Open `http://localhost:4000`
 
 The app supports two storage modes:
 
-- In-memory mode: default when `DATABASE_URL` is not set
-- PostgreSQL mode: enabled automatically when `DATABASE_URL` is set
+- Local JSON mode: the app stores data in `data/store.json`
 
-## PostgreSQL Setup
-
-1. Create a PostgreSQL database
-2. Set your connection string
-3. Start the app
-
-Example:
+For local use, data persists to `data/store.json`.
+You can override the file location with `STORE_PATH`, for example:
 
 ```bash
-export DATABASE_URL="postgres://postgres:password@localhost:5432/campus_connect_hub"
-npm start
+STORE_PATH=./data/custom-store.json npm start
 ```
-
-When PostgreSQL mode is enabled, the app automatically initializes the schema from [database/schema.sql](/Users/kumudhinisresuresh/Desktop/Campus-Connect-Hub/database/schema.sql).
